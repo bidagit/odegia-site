@@ -78,6 +78,53 @@ const LECONS = [
   },
 ];
 
+/* Illustration avant et apres, demande d Adib du 01/12/2026. A gauche la
+   souris et son trajet jusqu au micro, a droite la touche Ctrl. Dessin en SVG,
+   sans bibliotheque, aux couleurs de la charte, ombre dure sur la touche. */
+function Micro({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke="var(--color-ink)" strokeWidth="3" strokeLinecap="round">
+      <rect x="-7" y="-16" width="14" height="22" rx="7" fill="var(--color-paper)" />
+      <path d="M -12 -2 a 12 12 0 0 0 24 0" />
+      <line x1="0" y1="10" x2="0" y2="16" />
+    </g>
+  );
+}
+
+function AvantApres() {
+  return (
+    <svg
+      viewBox="0 0 640 270"
+      className="h-auto w-full"
+      role="img"
+      aria-label="Avant, la souris parcourt la fenêtre jusqu'au bouton micro, 2 secondes à chaque fois. Après, un appui sur la touche Ctrl droite, une fraction de seconde."
+    >
+      <text x="150" y="30" textAnchor="middle" className="display" fontSize="28" fill="var(--color-ink)">avant</text>
+      <path d="M 112 150 C 150 60, 230 170, 246 92" fill="none" stroke="var(--color-ink)" strokeOpacity="0.45" strokeWidth="3" strokeDasharray="2 9" strokeLinecap="round" />
+      <circle cx="252" cy="78" r="26" fill="var(--color-rose-soft)" stroke="var(--color-ink)" strokeWidth="3" />
+      <Micro x={252} y={79} s={0.9} />
+      <g>
+        <rect x="58" y="146" width="76" height="96" rx="38" fill="var(--color-paper)" stroke="var(--color-ink)" strokeWidth="3" />
+        <line x1="96" y1="146" x2="96" y2="182" stroke="var(--color-ink)" strokeWidth="3" />
+        <line x1="58" y1="182" x2="134" y2="182" stroke="var(--color-ink)" strokeWidth="3" />
+        <rect x="91" y="154" width="10" height="18" rx="5" fill="var(--color-ink)" />
+      </g>
+      <text x="150" y="266" textAnchor="middle" fontSize="24" fill="var(--color-ink)">2 s à la souris</text>
+
+      <path d="M 300 150 L 352 150 M 338 136 L 352 150 L 338 164" fill="none" stroke="var(--color-ink)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+
+      <text x="490" y="30" textAnchor="middle" className="display" fontSize="28" fill="var(--color-vert)">après</text>
+      <rect x="402" y="84" width="196" height="150" rx="22" fill="var(--color-ink)" />
+      <rect x="392" y="74" width="196" height="150" rx="22" fill="var(--color-banane)" stroke="var(--color-ink)" strokeWidth="3" />
+      <rect x="406" y="86" width="168" height="112" rx="14" fill="none" stroke="var(--color-ink)" strokeOpacity="0.18" strokeWidth="2" />
+      <text x="490" y="160" textAnchor="middle" className="display" fontSize="54" fill="var(--color-ink)">Ctrl</text>
+      <circle cx="560" cy="78" r="22" fill="var(--color-vert-vif)" stroke="var(--color-ink)" strokeWidth="3" />
+      <Micro x={560} y={79} s={0.75} />
+      <text x="490" y="266" textAnchor="middle" fontSize="24" fill="var(--color-ink)">une fraction de seconde</text>
+    </svg>
+  );
+}
+
 export default function Page() {
   return (
     <div className="border-t border-ink/10">
@@ -137,7 +184,10 @@ export default function Page() {
             ainsi le bouton où qu&apos;il soit, même quand la fenêtre change de
             taille ou de place.
           </p>
-          <p className="mt-4 text-[14.5px] leading-[1.75] text-ink-soft">
+          <div className="ombre-dure mt-8 rounded-[20px] border-2 border-ink bg-paper p-3 md:p-8">
+            <AvantApres />
+          </div>
+          <p className="mt-8 text-[14.5px] leading-[1.75] text-ink-soft">
             La première version marchait le soir même. La fiabilité, elle, est
             venue des pannes.
           </p>

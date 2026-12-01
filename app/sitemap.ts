@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { chemin: "", priorite: 1 },
     { chemin: "/estimation", priorite: 0.9 },
     { chemin: "/cas/chamil-france", priorite: 0.8 },
+    { chemin: "/cas/raccourci-dictee", priorite: 0.6 },
     { chemin: "/echelle", priorite: 0.7 },
     { chemin: "/mentions-legales", priorite: 0.2 },
     { chemin: "/confidentialite", priorite: 0.2 },

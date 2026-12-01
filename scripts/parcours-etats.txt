@@ -16,3 +16,4 @@
 /confidentialite
 /mentions-legales
 /cas/chamil-france
+/cas/raccourci-dictee
